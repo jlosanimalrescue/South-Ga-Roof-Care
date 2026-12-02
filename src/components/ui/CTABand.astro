@@ -1,0 +1,40 @@
+---
+/**
+ * Reusable final call-to-action band.
+ */
+import { Phone } from 'lucide-astro';
+import Button from './Button.astro';
+import { business, cta } from '../../data/business';
+
+interface Props {
+  headline?: string;
+  copy?: string;
+}
+
+const {
+  headline = 'Before you replace it, let\u2019s take a look.',
+  copy = 'Find out whether your existing roof is a candidate for rejuvenation.',
+} = Astro.props;
+---
+
+<section class="on-dark relative overflow-hidden bg-ink shingle-texture text-white">
+  <div
+    class="pointer-events-none absolute -top-24 right-[-10%] h-96 w-96 rotate-45 border border-white/5"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-site py-20 sm:py-28">
+    <div class="max-w-3xl" data-reveal>
+      <span class="brand-rule mb-7" aria-hidden="true"></span>
+      <h2 class="text-display-lg font-extrabold text-white">{headline}</h2>
+      <p class="mt-5 max-w-xl text-lg text-white/75">{copy}</p>
+      <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <Button href={cta.primary.href} size="lg">{cta.primary.label}</Button>
+        <Button href={business.phone.href} variant="outline-light" size="lg">
+          <Phone size={18} aria-hidden="true" />
+          Call Tommy at {business.phone.display}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

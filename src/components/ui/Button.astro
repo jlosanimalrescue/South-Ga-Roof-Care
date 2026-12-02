@@ -1,0 +1,50 @@
+---
+/**
+ * Brand button. Clean, rectangular, confident.
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'dark' | 'outline' | 'outline-light';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 font-sans font-semibold tracking-wide transition-colors duration-200 select-none';
+
+const variants: Record<string, string> = {
+  primary: 'bg-brand text-white hover:bg-brand-light',
+  dark: 'bg-ink text-white hover:bg-charcoal',
+  outline:
+    'border-2 border-charcoal text-charcoal hover:bg-charcoal hover:text-white',
+  'outline-light': 'border-2 border-white/70 text-white hover:bg-white hover:text-ink',
+};
+
+const sizes: Record<string, string> = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-[0.9375rem]',
+  lg: 'px-8 py-4 text-base',
+};
+
+const classes = [base, variants[variant], sizes[size], className];
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={classes}
+  {...href ? { href } : { type }}
+  {...rest}
+>
+  <slot />
+</Tag>

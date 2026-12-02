@@ -1,0 +1,32 @@
+---
+/**
+ * Dark hero band for interior pages.
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+
+interface Crumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  breadcrumbs?: Crumb[];
+}
+
+const { eyebrow, title, lede, breadcrumbs } = Astro.props;
+---
+
+<section class="on-dark relative bg-ink shingle-texture text-white">
+  <div class="absolute inset-x-0 top-0 h-px bg-white/10" aria-hidden="true"></div>
+  <div class="container-site pt-28 pb-16 sm:pt-36 sm:pb-20">
+    {breadcrumbs && <Breadcrumbs items={breadcrumbs} tone="dark" class="mb-8" />}
+    {eyebrow && <p class="eyebrow mb-4 text-brand-light">{eyebrow}</p>}
+    <h1 class="text-display-lg font-extrabold text-white">{title}</h1>
+    {lede && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{lede}</p>}
+    <slot />
+  </div>
+  <div class="h-1.5 w-full bg-brand/90" aria-hidden="true"></div>
+</section>

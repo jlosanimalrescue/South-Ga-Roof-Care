@@ -1,0 +1,97 @@
+---
+/**
+ * Homepage Section 5 — Restore or Replace comparison.
+ * No numerical savings or lifespan guarantees — qualitative comparison only.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+
+const rows = [
+  {
+    criteria: 'Existing roof condition',
+    rejuvenation: 'Aging but structurally sound, with shingles intact and well attached',
+    replacement: 'Widespread damage, failed shingles, or underlying structural issues',
+  },
+  {
+    criteria: 'Upfront investment',
+    rejuvenation: 'A fraction of the labor and material of a full tear-off',
+    replacement: 'A major home investment in new materials and installation',
+  },
+  {
+    criteria: 'Project disruption',
+    rejuvenation: 'Typically completed in about a day, with no tear-off',
+    replacement: 'Multi-day project with tear-off, crews, noise, and debris',
+  },
+  {
+    criteria: 'Material waste',
+    rejuvenation: 'Existing shingles stay on the roof and out of the landfill',
+    replacement: 'Tons of old shingles hauled away to disposal',
+  },
+  {
+    criteria: 'Suitability',
+    rejuvenation: 'Right for roofs with useful life left — confirmed by assessment',
+    replacement: 'Right when a roof is beyond practical preservation',
+  },
+  {
+    criteria: 'Expected outcome',
+    rejuvenation: 'Helps suitable shingles retain flexibility and keep protecting your home',
+    replacement: 'A brand-new roof system with a fresh service life',
+  },
+];
+---
+
+<section class="on-dark bg-ink py-20 text-white sm:py-28 shingle-texture">
+  <div class="container-site">
+    <SectionHeading
+      eyebrow="Restore or replace?"
+      title="Two very different projects. One right answer for your roof."
+      lede="The honest comparison most homeowners never get to see. Where your roof fits depends on its condition — which is what a free assessment determines."
+      tone="dark"
+    />
+
+    <div class="mt-14 overflow-hidden border border-white/10" data-reveal>
+      <!-- Column headers -->
+      <div class="hidden grid-cols-12 bg-white/[0.04] md:grid" aria-hidden="true">
+        <div class="col-span-4 px-6 py-5"></div>
+        <div class="col-span-4 border-l-2 border-brand bg-brand/10 px-6 py-5">
+          <p class="font-display text-xl font-bold text-brand-light">Roof Rejuvenation</p>
+        </div>
+        <div class="col-span-4 border-l border-white/10 px-6 py-5">
+          <p class="font-display text-xl font-bold text-white/80">Roof Replacement</p>
+        </div>
+      </div>
+
+      {
+        rows.map((row) => (
+          <div class="grid grid-cols-1 border-t border-white/10 md:grid-cols-12">
+            <div class="col-span-4 bg-white/[0.02] px-6 py-5">
+              <h3 class="font-sans text-[0.8125rem] font-bold tracking-[0.14em] text-white/60 uppercase">
+                {row.criteria}
+              </h3>
+            </div>
+            <div class="col-span-4 border-l-2 border-brand bg-brand/5 px-6 py-5">
+              <p class="md:hidden">
+                <span class="mb-1 block font-display text-sm font-bold tracking-wide text-brand-light uppercase">
+                  Rejuvenation
+                </span>
+              </p>
+              <p class="text-[0.9375rem] leading-relaxed text-white/85">{row.rejuvenation}</p>
+            </div>
+            <div class="col-span-4 border-l border-white/10 px-6 py-5">
+              <p class="md:hidden">
+                <span class="mb-1 block font-display text-sm font-bold tracking-wide text-white/60 uppercase">
+                  Replacement
+                </span>
+              </p>
+              <p class="text-[0.9375rem] leading-relaxed text-white/70">{row.replacement}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-10" data-reveal>
+      <Button href="/cost-comparison" size="lg">Compare Your Options</Button>
+    </div>
+  </div>
+</section>

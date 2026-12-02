@@ -1,0 +1,61 @@
+---
+/**
+ * Breadcrumb navigation with BreadcrumbList structured data.
+ */
+interface Crumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: Crumb[];
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { items, tone = 'dark', class: className = '' } = Astro.props;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.label,
+    item: `${site}${item.href === '/' ? '' : item.href}`,
+  })),
+};
+
+const linkColor =
+  tone === 'dark'
+    ? 'text-white/60 hover:text-white'
+    : 'text-stone hover:text-ink';
+const currentColor = tone === 'dark' ? 'text-white/90' : 'text-ink';
+---
+
+<nav aria-label="Breadcrumb" class:list={['text-[0.8125rem] font-medium', className]}>
+  <ol class="flex flex-wrap items-center gap-2">
+    {
+      items.map((item, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && (
+            <span class:list={[tone === 'dark' ? 'text-white/30' : 'text-mist']} aria-hidden="true">
+              /
+            </span>
+          )}
+          {i === items.length - 1 ? (
+            <span class={currentColor} aria-current="page">
+              {item.label}
+            </span>
+          ) : (
+            <a href={item.href} class:list={['transition-colors', linkColor]}>
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />

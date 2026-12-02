@@ -1,0 +1,158 @@
+---
+import { Search, Handshake, Layers, ClipboardList } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
+import { services } from '../data/services';
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const service = services[1];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: 'Roof replacement coordination',
+  description: service.summary,
+  url: `${site}/roof-replacement`,
+  provider: { '@id': `${site}/#business` },
+  areaServed: { '@type': 'State', name: 'Georgia' },
+};
+
+const signs = [
+  'Widespread cracked, curled, or cupping shingles',
+  'Many missing shingles or shingles that tear away easily',
+  'Heavy, consistent granule loss exposing dark asphalt',
+  'Sagging roof lines or soft spots in the decking',
+  'Recurring leaks in multiple locations',
+  'Daylight visible through the roof boards in the attic',
+];
+
+const steps = [
+  {
+    icon: Search,
+    title: 'Honest assessment',
+    description:
+      'We start the same way we always do: a careful look at your roof\u2019s actual condition. If preservation is still practical, we\u2019ll tell you. If it isn\u2019t, we\u2019ll show you why.',
+  },
+  {
+    icon: Layers,
+    title: 'Material and options guidance',
+    description:
+      'We walk you through replacement options for your home and budget — shingle styles, material grades, and what matters most for Georgia heat and storms.',
+  },
+  {
+    icon: Handshake,
+    title: 'Coordinated installation',
+    description:
+      'Replacement installations are performed through our trusted installation partners. We help coordinate the project and stay your point of contact for questions along the way.',
+  },
+  {
+    icon: ClipboardList,
+    title: 'A plan you understand',
+    description:
+      'Scope, timeline, and expectations in plain language before any work begins — so there are no surprises during the project.',
+  },
+];
+---
+
+<BaseLayout
+  title="Roof Replacement Solutions in Southwest Georgia | South Georgia Roof Care"
+  description="Some roofs are beyond practical preservation. South Georgia Roof Care helps Southwest Georgia homeowners recognize when replacement is the right call and coordinates installation through trusted partners."
+  structuredData={[serviceSchema]}
+>
+  <PageHero
+    eyebrow="When it's truly time"
+    title="Roof Replacement"
+    lede="Some roofs are beyond practical preservation. When yours is, we help you navigate replacement the same way we do everything else — honestly."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Roof Replacement', href: '/roof-replacement' },
+    ]}
+  />
+
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-site grid items-start gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6" data-reveal>
+        <SectionHeading
+          eyebrow="Know the signs"
+          title="When replacement is the right call."
+          lede="Rejuvenation can extend the life of a suitable roof, but it can't rescue one that has already failed. These signs usually mean a roof is past the point of preservation:"
+        />
+        <ul class="mt-8 space-y-3.5">
+          {
+            signs.map((sign) => (
+              <li class="flex gap-3 leading-relaxed text-charcoal">
+                <span class="mt-2.5 h-2 w-2 shrink-0 rotate-45 bg-charcoal" aria-hidden="true" />
+                {sign}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-8 border-l-2 border-brand pl-5 text-[0.9375rem] leading-relaxed text-stone" data-reveal>
+          Seeing one of these doesn&rsquo;t automatically mean a full replacement — some issues are
+          repairable. An assessment sorts out which situation you&rsquo;re actually in.
+        </p>
+      </div>
+      <div class="lg:col-span-6" data-reveal style="--reveal-delay: 120ms">
+        <PhotoPlaceholder label="Roof at the end of its service life" aspect="aspect-[4/3]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-20 sm:py-28">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="How we help"
+        title="Your guide through the replacement process."
+        lede="South Georgia Roof Care coordinates replacement projects through trusted installation partners — our role is making sure you get the right roof, a fair process, and a single point of contact who's on your side."
+      />
+      <div class="mt-12 grid gap-8 sm:grid-cols-2">
+        {
+          steps.map((step, i) => (
+            <div
+              class="flex gap-5 border border-line bg-cream p-7 sm:p-8"
+              data-reveal
+              style={`--reveal-delay: ${i * 80}ms`}
+            >
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center bg-ink text-brand-light">
+                <step.icon size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="font-display text-2xl font-bold text-ink">{step.title}</h3>
+                <p class="mt-2 leading-relaxed text-stone">{step.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark bg-charcoal py-20 text-white sm:py-24">
+    <div class="container-site grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <h2 class="text-display-sm font-extrabold text-white">
+          Not sure your roof is actually done?
+        </h2>
+        <p class="mt-4 max-w-2xl text-lg text-white/75">
+          That&rsquo;s exactly the question we exist to answer. Before committing to a major
+          replacement, find out whether rejuvenation could buy your roof more time.
+        </p>
+      </div>
+      <div class="lg:col-span-4 lg:text-right" data-reveal style="--reveal-delay: 100ms">
+        <Button href="/roof-rejuvenation" variant="outline-light" size="lg">
+          Learn about rejuvenation
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    headline="Ready to talk replacement?"
+    copy="Request a consultation and we'll assess your roof, walk through your options, and coordinate the next steps."
+  />
+</BaseLayout>

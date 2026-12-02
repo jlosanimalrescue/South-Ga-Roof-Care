@@ -1,0 +1,99 @@
+---
+/**
+ * Homepage hero.
+ *
+ * PHOTOGRAPHY NOTE: the final design calls for a full-width photograph of a
+ * Southern residential home with architectural asphalt shingles. Until
+ * licensed photography is supplied, the hero uses an art-directed brand
+ * composition (texture + roofline silhouette). To add the photo, place it in
+ * src/assets/images and render it with <Image> inside the `absolute inset-0`
+ * layer below, keeping the dark overlay for readability.
+ */
+import { Phone } from 'lucide-astro';
+import Button from '../ui/Button.astro';
+import { business, cta } from '../../data/business';
+---
+
+<section class="on-dark relative isolate overflow-hidden bg-ink text-white">
+  <!-- Background: swap this layer for hero photography when available -->
+  <div class="absolute inset-0 shingle-texture" aria-hidden="true">
+    <div
+      class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(57,117,38,0.14),transparent_55%)]"
+    >
+    </div>
+    <!-- Dark readability overlay (kept for future photography) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40"></div>
+  </div>
+
+  <!-- Angular brand accents inspired by the logo -->
+  <div
+    class="pointer-events-none absolute top-[-6rem] right-[-6rem] hidden h-[28rem] w-[28rem] rotate-45 border border-white/[0.06] lg:block"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute top-[2rem] right-[2rem] hidden h-[20rem] w-[20rem] rotate-45 border border-brand/30 lg:block"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-wide relative pt-20 pb-36 sm:pt-28 sm:pb-44 lg:pt-32">
+    <div class="max-w-3xl">
+      <p class="eyebrow text-brand-light" data-reveal>
+        South Georgia&rsquo;s Roof Care Specialists
+      </p>
+      <h1
+        class="mt-6 font-display text-display-xl leading-[0.95] font-extrabold tracking-tight uppercase"
+        data-reveal
+        style="--reveal-delay: 80ms"
+      >
+        Don&rsquo;t replace<br />
+        your roof <span class="text-brand-light">yet.</span>
+      </h1>
+      <p
+        class="mt-7 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl"
+        data-reveal
+        style="--reveal-delay: 160ms"
+      >
+        Your aging roof may have more life left than you think. Discover whether roof rejuvenation
+        is a smarter alternative to replacement.
+      </p>
+      <div
+        class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+        data-reveal
+        style="--reveal-delay: 240ms"
+      >
+        <Button href={cta.primary.href} size="lg">Request a Free Assessment</Button>
+        <Button href="/roof-rejuvenation" variant="outline-light" size="lg">
+          Explore Roof Rejuvenation
+        </Button>
+      </div>
+      <p class="mt-8 text-[0.9375rem] text-white/60" data-reveal style="--reveal-delay: 320ms">
+        Prefer to talk it through?
+        <a
+          href={business.phone.href}
+          class="ml-1 inline-flex items-center gap-1.5 font-bold text-white transition-colors hover:text-brand-light"
+        >
+          <Phone size={15} aria-hidden="true" />
+          {business.phone.display}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Roofline silhouette along the bottom edge -->
+  <svg
+    class="absolute right-0 bottom-0 left-0 w-full text-charcoal"
+    viewBox="0 0 1440 110"
+    preserveAspectRatio="none"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path
+      d="M0 110V84h60L150 24l90 60h70l60-38 60 38h110L630 46l90 38h90l70-46 70 46h90l100-62 100 62h80l50-32 50 32h60v26z"
+      opacity="0.55"></path>
+    <path
+      d="M0 110V96h90L210 42l120 54h120l80-50 80 50h150l110-64 110 64h130l90-56 90 56h120l70-42 70 42v20z"
+    ></path>
+  </svg>
+</section>

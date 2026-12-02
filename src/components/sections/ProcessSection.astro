@@ -1,0 +1,59 @@
+---
+/**
+ * Process steps — horizontal connected flow on desktop, vertical on mobile.
+ * Reused on the homepage and the Our Process page.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import { processSteps } from '../../data/services';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+}
+
+const {
+  eyebrow = 'Our process',
+  title = 'Three steps toward a smarter roof decision.',
+  lede = 'No pressure, no upselling — just a clear picture of where your roof stands and what to do about it.',
+} = Astro.props;
+---
+
+<section class="bg-white py-20 sm:py-28">
+  <div class="container-site">
+    <SectionHeading eyebrow={eyebrow} title={title} lede={lede} align="center" class="mx-auto text-center" />
+
+    <ol class="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+      <!-- Connector line (desktop) -->
+      <div
+        class="absolute top-7 right-[16%] left-[16%] hidden h-px bg-line md:block"
+        aria-hidden="true"
+      >
+      </div>
+
+      {
+        processSteps.map((step, i) => (
+          <li
+            class="relative flex gap-6 md:flex-col md:items-center md:gap-0 md:text-center"
+            data-reveal
+            style={`--reveal-delay: ${i * 120}ms`}
+          >
+            {i < processSteps.length - 1 && (
+              <div
+                class="absolute top-16 left-7 h-[calc(100%+1rem)] w-px bg-line md:hidden"
+                aria-hidden="true"
+              />
+            )}
+            <div class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center bg-ink font-display text-xl font-bold text-brand-light md:mb-6">
+              {step.number}
+            </div>
+            <div>
+              <h3 class="font-display text-2xl font-bold text-ink sm:text-3xl">{step.title}</h3>
+              <p class="mt-2.5 max-w-xs leading-relaxed text-stone md:mx-auto">{step.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

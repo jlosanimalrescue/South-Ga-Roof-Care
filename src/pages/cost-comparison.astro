@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import CostCalculator from '../components/calculator/CostCalculator.astro';
+import CompareSection from '../components/sections/CompareSection.astro';
+import CTABand from '../components/ui/CTABand.astro';
+---
+
+<BaseLayout
+  title="Roof Cost Comparison Calculator | South Georgia Roof Care"
+  description="Compare the estimated cost of roof rejuvenation against full replacement with our free interactive calculator. Enter your own estimates and see potential savings side by side."
+>
+  <PageHero
+    eyebrow="Run your numbers"
+    title="Cost Comparison"
+    lede="Replacement and rejuvenation are very different investments. Enter your own estimates below and see them side by side."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Cost Comparison', href: '/cost-comparison' },
+    ]}
+  />
+
+  <section class="bg-cream py-16 sm:py-24">
+    <div class="container-site max-w-5xl" data-reveal>
+      <CostCalculator />
+    </div>
+  </section>
+
+  <CompareSection />
+
+  <CTABand
+    headline="Numbers are a starting point. Your roof is the answer."
+    copy="Request a free assessment and get real figures for your actual roof — no estimates required."
+  />
+</BaseLayout>

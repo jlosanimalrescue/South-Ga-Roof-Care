@@ -1,0 +1,74 @@
+---
+/**
+ * Privacy-friendly, responsive YouTube embed.
+ * Renders a lightweight facade; loads the youtube-nocookie.com iframe only
+ * after the visitor clicks play.
+ */
+import { Play } from 'lucide-astro';
+
+interface Props {
+  videoId: string;
+  title: string;
+  class?: string;
+}
+
+const { videoId, title, class: className = '' } = Astro.props;
+const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+---
+
+<div
+  class:list={['relative aspect-video w-full overflow-hidden bg-ink', className]}
+  data-video-embed
+  data-video-id={videoId}
+  data-video-title={title}
+>
+  <img
+    src={thumb}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    width="480"
+    height="360"
+    class="absolute inset-0 h-full w-full object-cover opacity-70"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-ink/70 to-ink/10" aria-hidden="true"></div>
+  <button
+    type="button"
+    class="group absolute inset-0 flex w-full cursor-pointer flex-col items-center justify-center gap-4"
+    data-video-play
+  >
+    <span
+      class="flex h-16 w-16 items-center justify-center bg-brand text-white transition-transform duration-200 group-hover:scale-105"
+    >
+      <Play size={26} aria-hidden="true" fill="currentColor" />
+    </span>
+    <span class="px-6 text-center text-sm font-semibold tracking-wide text-white">
+      Play: {title}
+    </span>
+    <span class="text-xs text-white/60">Loads from YouTube (privacy-enhanced mode)</span>
+  </button>
+</div>
+
+<script>
+  function initVideoEmbeds() {
+    document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((el) => {
+      const btn = el.querySelector<HTMLButtonElement>('[data-video-play]');
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const id = el.dataset.videoId;
+        const title = el.dataset.videoTitle ?? 'Video';
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = title;
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.className = 'absolute inset-0 h-full w-full border-0';
+        el.replaceChildren(iframe);
+      });
+    });
+  }
+  initVideoEmbeds();
+  document.addEventListener('astro:page-load', initVideoEmbeds);
+</script>

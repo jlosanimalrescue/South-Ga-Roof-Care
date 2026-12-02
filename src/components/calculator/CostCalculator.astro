@@ -1,0 +1,222 @@
+---
+/**
+ * Interactive rejuvenation vs. replacement cost calculator.
+ * Uses customer-entered estimates. If verified company pricing is added to
+ * src/data/pricing.ts, the inputs pre-fill automatically.
+ */
+import { Calculator } from 'lucide-astro';
+import Button from '../ui/Button.astro';
+import { pricing, calculatorDisclaimer } from '../../data/pricing';
+import { cta } from '../../data/business';
+
+const inputClass =
+  'w-full border border-line bg-white px-4 py-3 text-lg font-semibold text-charcoal placeholder:font-normal placeholder:text-mist focus:border-brand focus:outline-none';
+---
+
+<div
+  class="border border-line bg-white"
+  data-cost-calculator
+  data-default-replacement={pricing.replacementPerSqFt ?? ''}
+  data-default-rejuvenation={pricing.rejuvenationPerSqFt ?? ''}
+>
+  <div class="border-b border-line bg-cream px-6 py-5 sm:px-8">
+    <h2 class="flex items-center gap-3 font-display text-2xl font-bold text-ink">
+      <span class="flex h-10 w-10 items-center justify-center bg-brand text-white">
+        <Calculator size={20} aria-hidden="true" />
+      </span>
+      Estimate your potential savings
+    </h2>
+  </div>
+
+  <div class="grid gap-10 p-6 sm:p-8 lg:grid-cols-2">
+    <form class="space-y-6" data-calc-form>
+      <div>
+        <label for="calc-sqft" class="mb-1.5 block text-sm font-bold text-charcoal">
+          Estimated roof size (square feet)
+        </label>
+        <input
+          id="calc-sqft"
+          type="number"
+          inputmode="numeric"
+          min="100"
+          max="100000"
+          placeholder={`e.g. ${pricing.typicalRoofSqFt.toLocaleString()}`}
+          class={inputClass}
+        />
+        <p class="mt-1.5 text-xs text-stone">
+          Tip: roof area is usually a bit larger than your home&rsquo;s floor area.
+        </p>
+      </div>
+
+      <div>
+        <label for="calc-replacement" class="mb-1.5 block text-sm font-bold text-charcoal">
+          Replacement estimate (per sq ft)
+        </label>
+        <div class="relative">
+          <span class="absolute top-1/2 left-4 -translate-y-1/2 font-semibold text-stone">$</span>
+          <input
+            id="calc-replacement"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="0.25"
+            placeholder="From a quote you've received"
+            class:list={[inputClass, 'pl-8']}
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="calc-rejuvenation" class="mb-1.5 block text-sm font-bold text-charcoal">
+          Rejuvenation estimate (per sq ft)
+        </label>
+        <div class="relative">
+          <span class="absolute top-1/2 left-4 -translate-y-1/2 font-semibold text-stone">$</span>
+          <input
+            id="calc-rejuvenation"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="0.25"
+            placeholder="From a rejuvenation quote"
+            class:list={[inputClass, 'pl-8']}
+          />
+        </div>
+        <p class="mt-1.5 text-xs text-stone">
+          Enter your own estimates — we&rsquo;ll publish typical rates once verified.
+        </p>
+      </div>
+    </form>
+
+    <div aria-live="polite">
+      <div class="hidden" data-calc-results>
+        <h3 class="font-sans text-[0.8125rem] font-bold tracking-[0.14em] text-stone uppercase">
+          Your estimated comparison
+        </h3>
+
+        <dl class="mt-5 space-y-5">
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-semibold text-charcoal">Roof replacement</dt>
+              <dd class="font-display text-3xl font-bold text-ink" data-out-replacement>$0</dd>
+            </div>
+            <div class="mt-2 h-4 w-full bg-cream-dark">
+              <div class="h-full bg-charcoal transition-all duration-500" data-bar-replacement style="width: 100%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-semibold text-charcoal">Roof rejuvenation</dt>
+              <dd class="font-display text-3xl font-bold text-brand" data-out-rejuvenation>$0</dd>
+            </div>
+            <div class="mt-2 h-4 w-full bg-cream-dark">
+              <div class="h-full bg-brand transition-all duration-500" data-bar-rejuvenation style="width: 0%"></div>
+            </div>
+          </div>
+        </dl>
+
+        <div class="mt-7 border-t-2 border-brand bg-cream p-5" data-savings-panel>
+          <p class="text-sm font-bold tracking-[0.14em] text-stone uppercase">Potential savings</p>
+          <p class="mt-1 font-display text-4xl font-extrabold text-brand" data-out-savings>$0</p>
+          <p class="mt-1 font-semibold text-charcoal" data-out-savings-pct></p>
+        </div>
+        <p
+          class="mt-7 hidden border-l-4 border-charcoal bg-cream p-4 text-sm text-charcoal"
+          data-no-savings-note
+        >
+          Based on the numbers you entered, rejuvenation would not cost less than replacement. An
+          assessment can help you weigh which option actually fits your roof.
+        </p>
+      </div>
+
+      <div class="flex h-full flex-col items-center justify-center gap-3 text-center" data-calc-empty>
+        <p class="max-w-xs text-stone">
+          Enter your roof size and both per-square-foot estimates to see a side-by-side comparison.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-line bg-cream px-6 py-5 text-sm leading-relaxed text-stone sm:px-8">
+    {calculatorDisclaimer}
+  </div>
+
+  <div class="flex flex-col items-start gap-3 border-t border-line px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <p class="font-display text-xl font-bold text-ink">Want real numbers for your actual roof?</p>
+    <Button href={cta.primary.href}>{cta.primary.shortLabel}</Button>
+  </div>
+</div>
+
+<script>
+  function initCalculator() {
+    const root = document.querySelector<HTMLElement>('[data-cost-calculator]');
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = 'true';
+
+    const sqftInput = root.querySelector<HTMLInputElement>('#calc-sqft');
+    const replacementInput = root.querySelector<HTMLInputElement>('#calc-replacement');
+    const rejuvenationInput = root.querySelector<HTMLInputElement>('#calc-rejuvenation');
+    const results = root.querySelector<HTMLElement>('[data-calc-results]');
+    const empty = root.querySelector<HTMLElement>('[data-calc-empty]');
+    const outReplacement = root.querySelector<HTMLElement>('[data-out-replacement]');
+    const outRejuvenation = root.querySelector<HTMLElement>('[data-out-rejuvenation]');
+    const outSavings = root.querySelector<HTMLElement>('[data-out-savings]');
+    const outSavingsPct = root.querySelector<HTMLElement>('[data-out-savings-pct]');
+    const barReplacement = root.querySelector<HTMLElement>('[data-bar-replacement]');
+    const barRejuvenation = root.querySelector<HTMLElement>('[data-bar-rejuvenation]');
+    const savingsPanel = root.querySelector<HTMLElement>('[data-savings-panel]');
+    const noSavingsNote = root.querySelector<HTMLElement>('[data-no-savings-note]');
+
+    if (!sqftInput || !replacementInput || !rejuvenationInput) return;
+
+    // Pre-fill verified defaults from the pricing config, when present.
+    if (root.dataset.defaultReplacement) replacementInput.value = root.dataset.defaultReplacement;
+    if (root.dataset.defaultRejuvenation) rejuvenationInput.value = root.dataset.defaultRejuvenation;
+
+    const fmt = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0,
+    });
+
+    function update() {
+      const sqft = parseFloat(sqftInput!.value);
+      const perReplacement = parseFloat(replacementInput!.value);
+      const perRejuvenation = parseFloat(rejuvenationInput!.value);
+
+      const complete =
+        sqft > 0 && perReplacement > 0 && perRejuvenation >= 0 && !Number.isNaN(perRejuvenation);
+
+      results?.classList.toggle('hidden', !complete);
+      empty?.classList.toggle('hidden', complete);
+      if (!complete) return;
+
+      const costReplacement = sqft * perReplacement;
+      const costRejuvenation = sqft * perRejuvenation;
+      const savings = costReplacement - costRejuvenation;
+      const pct = costReplacement > 0 ? (savings / costReplacement) * 100 : 0;
+      const max = Math.max(costReplacement, costRejuvenation, 1);
+
+      if (outReplacement) outReplacement.textContent = fmt.format(costReplacement);
+      if (outRejuvenation) outRejuvenation.textContent = fmt.format(costRejuvenation);
+      if (barReplacement) barReplacement.style.width = `${(costReplacement / max) * 100}%`;
+      if (barRejuvenation) barRejuvenation.style.width = `${(costRejuvenation / max) * 100}%`;
+
+      const hasSavings = savings > 0;
+      savingsPanel?.classList.toggle('hidden', !hasSavings);
+      noSavingsNote?.classList.toggle('hidden', hasSavings);
+      if (hasSavings) {
+        if (outSavings) outSavings.textContent = fmt.format(savings);
+        if (outSavingsPct)
+          outSavingsPct.textContent = `That's roughly ${pct.toFixed(0)}% less than replacing, based on your numbers.`;
+      }
+    }
+
+    [sqftInput, replacementInput, rejuvenationInput].forEach((input) =>
+      input.addEventListener('input', update),
+    );
+    update();
+  }
+  initCalculator();
+  document.addEventListener('astro:page-load', initCalculator);
+</script>

@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import { business } from '../data/business';
+
+const effectiveDate = 'December 1, 2025';
+---
+
+<BaseLayout
+  title="Privacy Policy | South Georgia Roof Care"
+  description="How South Georgia Roof Care collects, uses, and protects the information you share with us through our website and assessment request form."
+>
+  <PageHero
+    title="Privacy Policy"
+    lede={`Effective date: ${effectiveDate}`}
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Privacy Policy', href: '/privacy' },
+    ]}
+  />
+
+  <section class="bg-cream py-16 sm:py-24">
+    <div class="container-site max-w-3xl space-y-10 text-[1.0625rem] leading-relaxed text-charcoal">
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Overview</h2>
+        <p class="mt-4 text-stone">
+          {business.name} (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your
+          privacy. This policy explains what information we collect through this website, how we use
+          it, and the choices you have. We keep it simple: we collect only what we need to respond
+          to your request and run our business.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Information we collect</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-6 text-stone">
+          <li>
+            <strong class="text-charcoal">Information you provide:</strong> when you submit our
+            assessment request form, we collect the details you enter — your name, phone number,
+            email address, property address, city, ZIP code, approximate roof age, service of
+            interest, additional details, and preferred contact method.
+          </li>
+          <li>
+            <strong class="text-charcoal">Technical information:</strong> our hosting provider
+            (Netlify) may automatically log standard technical data such as IP addresses and browser
+            type to operate and secure the website.
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">How we use your information</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-6 text-stone">
+          <li>To contact you about your assessment request and schedule service.</li>
+          <li>To provide quotes, recommendations, and the services you ask about.</li>
+          <li>To operate, maintain, and improve this website.</li>
+        </ul>
+        <p class="mt-4 text-stone">
+          We do not sell your personal information, and we do not share it with third parties for
+          their own marketing purposes.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Form submissions</h2>
+        <p class="mt-4 text-stone">
+          Form submissions on this website are processed by Netlify Forms, our website hosting
+          provider, which stores submissions so we can respond to you. Netlify&rsquo;s handling of
+          this data is described in its own privacy documentation.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Cookies and tracking</h2>
+        <p class="mt-4 text-stone">
+          This website does not use advertising cookies or third-party tracking scripts. If you
+          choose to play an embedded video, it loads from YouTube&rsquo;s privacy-enhanced service
+          only after you click play, and YouTube&rsquo;s own policies apply from that point.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Data retention</h2>
+        <p class="mt-4 text-stone">
+          We keep the information you submit for as long as needed to respond to your request,
+          provide services, and meet legal or business record-keeping obligations. You may ask us to
+          delete your information at any time.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Your choices</h2>
+        <p class="mt-4 text-stone">
+          You can request a copy of the information we hold about you, ask us to correct it, or ask
+          us to delete it by calling
+          <a href={business.phone.href} class="font-semibold text-brand underline">
+            {business.phone.display}
+          </a>.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Children&rsquo;s privacy</h2>
+        <p class="mt-4 text-stone">
+          This website is intended for homeowners and is not directed at children under 13. We do
+          not knowingly collect information from children.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Changes to this policy</h2>
+        <p class="mt-4 text-stone">
+          If we update this policy, we will post the revised version on this page with a new
+          effective date.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display text-3xl font-bold text-ink">Contact us</h2>
+        <p class="mt-4 text-stone">
+          Questions about this policy? Call {business.name} at
+          <a href={business.phone.href} class="font-semibold text-brand underline">
+            {business.phone.display}
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

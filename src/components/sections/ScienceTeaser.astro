@@ -1,0 +1,37 @@
+---
+/**
+ * Homepage Section 8 — The Science teaser.
+ */
+import { ArrowRight, FlaskConical } from 'lucide-astro';
+import Button from '../ui/Button.astro';
+---
+
+<section class="on-dark relative overflow-hidden bg-charcoal py-20 text-white sm:py-24">
+  <div
+    class="pointer-events-none absolute top-1/2 left-[-8rem] h-[24rem] w-[24rem] -translate-y-1/2 rotate-45 border border-white/[0.05]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-site grid items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-8" data-reveal>
+      <p class="eyebrow flex items-center gap-2 text-brand-light">
+        <FlaskConical size={15} aria-hidden="true" />
+        Independent research
+      </p>
+      <h2 class="mt-4 text-display-md font-extrabold text-white">
+        There&rsquo;s science behind smarter roof care.
+      </h2>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
+        Asphalt shingle rejuvenation isn&rsquo;t a gimmick — it&rsquo;s a technology that
+        independent laboratories have been testing for years. See what accredited testing has
+        actually measured, straight from the source documents.
+      </p>
+    </div>
+    <div class="lg:col-span-4 lg:text-right" data-reveal style="--reveal-delay: 120ms">
+      <Button href="/the-science" variant="outline-light" size="lg">
+        Explore the research
+        <ArrowRight size={18} aria-hidden="true" />
+      </Button>
+    </div>
+  </div>
+</section>

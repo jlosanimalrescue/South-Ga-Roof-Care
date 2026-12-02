@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { business } from '../data/business';
+---
+
+<BaseLayout
+  title="Page Not Found | South Georgia Roof Care"
+  description="The page you're looking for doesn't exist. Head back to South Georgia Roof Care's homepage or request a free roof assessment."
+  noindex
+>
+  <section class="on-dark bg-ink py-24 text-white shingle-texture sm:py-36">
+    <div class="container-site max-w-2xl text-center">
+      <p class="eyebrow text-brand-light">404</p>
+      <h1 class="mt-4 text-display-lg font-extrabold text-white">
+        This page must have blown off in the storm.
+      </h1>
+      <p class="mt-6 text-lg text-white/75">
+        The page you&rsquo;re looking for doesn&rsquo;t exist or has moved. Let&rsquo;s get you back
+        under a solid roof.
+      </p>
+      <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <Button href="/" size="lg">Back to home</Button>
+        <Button href="/contact" variant="outline-light" size="lg">Request an assessment</Button>
+      </div>
+      <p class="mt-8 text-sm text-white/50">
+        Or call us at
+        <a href={business.phone.href} class="font-semibold text-white underline">
+          {business.phone.display}
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

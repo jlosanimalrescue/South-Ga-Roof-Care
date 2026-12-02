@@ -1,0 +1,40 @@
+---
+/**
+ * Homepage Section 2 — editorial introduction with split layout.
+ */
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
+---
+
+<section class="bg-charcoal py-20 text-white sm:py-28 on-dark">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-6" data-reveal>
+      <span class="brand-rule mb-7 block" aria-hidden="true"></span>
+      <h2 class="text-display-md font-extrabold text-white">
+        A smarter approach to roof care.
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/75">
+        Replacing your roof is a major investment. But an aging roof doesn&rsquo;t always mean
+        it&rsquo;s time for a new one. At South Georgia Roof Care, we help homeowners understand the
+        condition of their roof and explore the right solution for their home and budget.
+      </p>
+      <p class="mt-5 text-lg leading-relaxed text-white/75">
+        We assess first, explain what we find in plain language, and recommend only what your roof
+        actually needs — whether that&rsquo;s rejuvenation, a repair, or a replacement handled the
+        right way.
+      </p>
+    </div>
+    <div class="relative lg:col-span-6" data-reveal style="--reveal-delay: 120ms">
+      <div
+        class="absolute -top-5 -left-5 hidden h-full w-full border border-white/10 lg:block"
+        aria-hidden="true"
+      >
+      </div>
+      <PhotoPlaceholder
+        label="Southern home with architectural shingles"
+        aspect="aspect-[5/4]"
+        tone="dark"
+        class="relative"
+      />
+    </div>
+  </div>
+</section>

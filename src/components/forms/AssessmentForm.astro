@@ -1,0 +1,293 @@
+---
+/**
+ * Netlify-compatible roof assessment request form.
+ * - `data-netlify` + hidden form-name input for Astro static output
+ * - Honeypot field for spam protection
+ * - Client-side validation with accessible error states
+ * - Posts to Netlify and redirects to /thank-you (action attribute)
+ *
+ * Lead notifications / CRM integrations can be added later via Netlify Forms
+ * notifications or a serverless function without changing this markup.
+ */
+import Button from '../ui/Button.astro';
+import { serviceRegionLabel } from '../../data/service-areas';
+
+const inputClass =
+  'w-full border border-line bg-white px-4 py-3 text-charcoal placeholder:text-mist focus:border-brand focus:outline-none aria-[invalid=true]:border-red-600';
+const labelClass = 'mb-1.5 block text-sm font-bold text-charcoal';
+---
+
+<form
+  name="roof-assessment"
+  method="POST"
+  action="/thank-you"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  novalidate
+  class="space-y-6"
+  data-assessment-form
+>
+  <input type="hidden" name="form-name" value="roof-assessment" />
+
+  <!-- Honeypot: hidden from humans, tempting to bots -->
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Don&rsquo;t fill this out if you&rsquo;re human:
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="first-name" class={labelClass}>First name <span class="text-brand">*</span></label>
+      <input
+        id="first-name"
+        name="first-name"
+        type="text"
+        autocomplete="given-name"
+        required
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>Please enter your first name.</p>
+    </div>
+    <div>
+      <label for="last-name" class={labelClass}>Last name <span class="text-brand">*</span></label>
+      <input
+        id="last-name"
+        name="last-name"
+        type="text"
+        autocomplete="family-name"
+        required
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>Please enter your last name.</p>
+    </div>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="phone" class={labelClass}>Phone number <span class="text-brand">*</span></label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        required
+        placeholder="(229) 555-0100"
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>
+        Please enter a valid phone number.
+      </p>
+    </div>
+    <div>
+      <label for="email" class={labelClass}>Email address <span class="text-brand">*</span></label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        placeholder="you@example.com"
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>
+        Please enter a valid email address.
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <label for="address" class={labelClass}>Property address <span class="text-brand">*</span></label>
+    <input
+      id="address"
+      name="address"
+      type="text"
+      autocomplete="street-address"
+      required
+      class={inputClass}
+    />
+    <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>
+      Please enter the property address.
+    </p>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="city" class={labelClass}>City <span class="text-brand">*</span></label>
+      <input
+        id="city"
+        name="city"
+        type="text"
+        autocomplete="address-level2"
+        required
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>Please enter your city.</p>
+    </div>
+    <div>
+      <label for="zip" class={labelClass}>ZIP code <span class="text-brand">*</span></label>
+      <input
+        id="zip"
+        name="zip"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        pattern="\d{5}(-\d{4})?"
+        required
+        class={inputClass}
+      />
+      <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error>
+        Please enter a valid ZIP code.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="roof-age" class={labelClass}>Approximate roof age</label>
+      <select id="roof-age" name="roof-age" class={inputClass}>
+        <option value="">Select one&hellip;</option>
+        <option value="0-5 years">0&ndash;5 years</option>
+        <option value="6-10 years">6&ndash;10 years</option>
+        <option value="11-15 years">11&ndash;15 years</option>
+        <option value="16-20 years">16&ndash;20 years</option>
+        <option value="20+ years">More than 20 years</option>
+        <option value="not sure">Not sure</option>
+      </select>
+    </div>
+    <div>
+      <label for="service" class={labelClass}>Service of interest</label>
+      <select id="service" name="service" class={inputClass}>
+        <option value="">Select one&hellip;</option>
+        <option value="Roof rejuvenation">Roof rejuvenation</option>
+        <option value="Roof replacement">Roof replacement</option>
+        <option value="Not sure — assessment first">Not sure &mdash; assessment first</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="details" class={labelClass}>Additional details</label>
+    <textarea
+      id="details"
+      name="details"
+      rows="4"
+      placeholder={`Anything we should know — leaks, storm damage, timeline, or questions about your ${serviceRegionLabel} home.`}
+      class={inputClass}></textarea>
+  </div>
+
+  <fieldset>
+    <legend class={labelClass}>Preferred contact method</legend>
+    <div class="mt-1 flex flex-wrap gap-6">
+      {
+        ['Phone call', 'Text message', 'Email'].map((method, i) => (
+          <label class="flex cursor-pointer items-center gap-2.5 font-medium text-charcoal">
+            <input
+              type="radio"
+              name="preferred-contact"
+              value={method}
+              checked={i === 0}
+              class="h-4 w-4 accent-[var(--color-brand)]"
+            />
+            {method}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div>
+    <label class="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-stone">
+      <input
+        type="checkbox"
+        name="privacy-acknowledgment"
+        value="acknowledged"
+        required
+        class="mt-1 h-4 w-4 shrink-0 accent-[var(--color-brand)]"
+      />
+      <span>
+        I understand that South Georgia Roof Care will use this information to contact me about my
+        request, as described in the
+        <a href="/privacy" class="font-semibold text-brand underline">privacy policy</a>.
+        <span class="text-brand">*</span>
+      </span>
+    </label>
+    <p class="mt-1.5 hidden text-sm font-medium text-red-700" data-error data-privacy-error>
+      Please acknowledge the privacy policy to continue.
+    </p>
+  </div>
+
+  <div
+    class="hidden border-l-4 border-red-600 bg-red-50 p-4 text-sm font-medium text-red-800"
+    role="alert"
+    data-form-error-summary
+  >
+    Please correct the highlighted fields and try again.
+  </div>
+
+  <Button type="submit" size="lg" class="w-full sm:w-auto">Request My Free Assessment</Button>
+  <p class="text-sm text-stone">Free, no-obligation. We&rsquo;ll follow up to schedule a time that works.</p>
+</form>
+
+<script>
+  function initAssessmentForm() {
+    const form = document.querySelector<HTMLFormElement>('[data-assessment-form]');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    const summary = form.querySelector<HTMLElement>('[data-form-error-summary]');
+
+    function showError(field: HTMLElement, show: boolean) {
+      const wrapper = field.closest('div, fieldset') ?? field.parentElement;
+      const error = wrapper?.querySelector<HTMLElement>('[data-error]');
+      field.setAttribute('aria-invalid', String(show));
+      if (error) {
+        error.classList.toggle('hidden', !show);
+        if (show && field.id) error.id = `${field.id}-error`;
+        if (field.id) {
+          if (show) field.setAttribute('aria-describedby', `${field.id}-error`);
+          else field.removeAttribute('aria-describedby');
+        }
+      }
+    }
+
+    function validateField(field: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) {
+      const valid = field.checkValidity();
+      showError(field, !valid);
+      return valid;
+    }
+
+    form.addEventListener('submit', (e) => {
+      let firstInvalid: HTMLElement | null = null;
+      form.querySelectorAll<HTMLInputElement>('input[required], select[required]').forEach((field) => {
+        if (!validateField(field) && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid !== null) {
+        e.preventDefault();
+        summary?.classList.remove('hidden');
+        (firstInvalid as HTMLElement).focus();
+        (firstInvalid as HTMLElement).scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } else {
+        summary?.classList.add('hidden');
+        // Give immediate feedback while Netlify processes the POST.
+        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending\u2026';
+        }
+      }
+    });
+
+    // Clear errors as the visitor fixes fields
+    form.querySelectorAll<HTMLInputElement>('input[required], select[required]').forEach((field) => {
+      field.addEventListener('blur', () => validateField(field));
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+    });
+  }
+  initAssessmentForm();
+  document.addEventListener('astro:page-load', initAssessmentForm);
+</script>

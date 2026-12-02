@@ -1,0 +1,34 @@
+---
+/**
+ * Homepage Section 10 — FAQ accordion.
+ */
+import { ArrowRight } from 'lucide-astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Accordion from '../ui/Accordion.astro';
+import { homeFaqs } from '../../data/faqs';
+---
+
+<section class="bg-white py-20 sm:py-28">
+  <div class="container-site grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <SectionHeading
+          eyebrow="Questions, answered"
+          title="Frequently asked questions."
+          lede="Straight answers about rejuvenation, assessments, and what to expect."
+        />
+        <a
+          href="/faq"
+          class="mt-8 inline-flex items-center gap-2 border-b-2 border-brand pb-1 font-semibold text-charcoal transition-colors hover:text-brand"
+          data-reveal
+        >
+          See all FAQs
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <div class="lg:col-span-8">
+      <Accordion items={homeFaqs} />
+    </div>
+  </div>
+</section>

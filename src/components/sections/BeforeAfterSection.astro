@@ -1,0 +1,98 @@
+---
+/**
+ * Homepage Section 6 — interactive before/after demonstration.
+ *
+ * IMPORTANT: Until actual project imagery is available, this section uses
+ * clearly-labeled illustrative graphics. Never present demonstration imagery
+ * as a completed customer project. To swap in real photography, replace the
+ * SVG panels in the `before` and `after` slots with <Image> elements.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import BeforeAfterSlider from '../ui/BeforeAfterSlider.astro';
+---
+
+<section class="bg-cream py-20 sm:py-28">
+  <div class="container-site">
+    <SectionHeading
+      eyebrow="See the difference"
+      title="Weathered gray to refreshed and protected."
+      lede="Drag the slider to compare. As rejuvenation projects are completed across Southwest Georgia, this section will feature real local roofs."
+      align="center"
+      class="mx-auto text-center"
+    />
+
+    <div class="mx-auto mt-12 max-w-4xl" data-reveal>
+      <BeforeAfterSlider
+        beforeLabel="Aged shingles"
+        afterLabel="After treatment"
+        ariaLabel="Drag to compare an illustration of aged shingles with treated shingles"
+      >
+        <svg
+          slot="before"
+          class="absolute inset-0 h-full w-full"
+          viewBox="0 0 800 500"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <rect width="800" height="500" fill="#8e8c85"></rect>
+          {
+            Array.from({ length: 10 }).map((_, row) => (
+              <g>
+                {Array.from({ length: 8 }).map((_, col) => (
+                  <rect
+                    x={col * 100 + (row % 2 ? 50 : 0) - 50}
+                    y={row * 50}
+                    width="98"
+                    height="48"
+                    fill={['#95938b', '#89877f', '#9b9992', '#827f78'][(row * 7 + col * 3) % 4]}
+                  />
+                ))}
+              </g>
+            ))
+          }
+          <rect width="800" height="500" fill="url(#fade-b)"></rect>
+          <defs>
+            <linearGradient id="fade-b" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"></stop>
+              <stop offset="1" stop-color="#5d5b55" stop-opacity="0.28"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+        <svg
+          slot="after"
+          class="absolute inset-0 h-full w-full"
+          viewBox="0 0 800 500"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <rect width="800" height="500" fill="#3b3b3b"></rect>
+          {
+            Array.from({ length: 10 }).map((_, row) => (
+              <g>
+                {Array.from({ length: 8 }).map((_, col) => (
+                  <rect
+                    x={col * 100 + (row % 2 ? 50 : 0) - 50}
+                    y={row * 50}
+                    width="98"
+                    height="48"
+                    fill={['#414141', '#383838', '#474747', '#343434'][(row * 7 + col * 3) % 4]}
+                  />
+                ))}
+              </g>
+            ))
+          }
+          <rect width="800" height="500" fill="url(#fade-a)"></rect>
+          <defs>
+            <linearGradient id="fade-a" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"></stop>
+              <stop offset="1" stop-color="#141414" stop-opacity="0.3"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </BeforeAfterSlider>
+      <p class="mt-4 text-center text-sm text-stone">
+        Illustrative demonstration of the concept — not a photograph of a customer project.
+      </p>
+    </div>
+  </div>
+</section>

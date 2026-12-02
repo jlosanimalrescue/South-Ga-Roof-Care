@@ -1,0 +1,65 @@
+---
+/**
+ * Homepage Section 9 — About the company.
+ * No invented qualifications, years of experience, or biography details.
+ */
+import { ArrowRight } from 'lucide-astro';
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
+import { business } from '../../data/business';
+
+const values = [
+  'Local ownership',
+  'Straightforward communication',
+  'Practical recommendations',
+  'Homeowner education',
+  'Protecting your investment',
+];
+---
+
+<section class="bg-cream py-20 sm:py-28">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-12">
+    <div class="order-2 lg:order-1 lg:col-span-5" data-reveal>
+      <div class="relative">
+        <div
+          class="absolute -right-5 -bottom-5 hidden h-full w-full border border-charcoal/15 lg:block"
+          aria-hidden="true"
+        >
+        </div>
+        <PhotoPlaceholder
+          label={`${business.owner} and the ${business.name} truck`}
+          aspect="aspect-[4/5]"
+          class="relative"
+        />
+      </div>
+    </div>
+    <div class="order-1 lg:order-2 lg:col-span-7" data-reveal style="--reveal-delay: 100ms">
+      <p class="eyebrow text-brand">About {business.name}</p>
+      <h2 class="mt-4 text-display-md font-extrabold text-ink">
+        Local people. Practical solutions.
+      </h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-stone">
+        {business.name} is locally owned by {business.owner} and built on a simple idea: homeowners
+        deserve a straight answer about their roof. We explain what we find, lay out your options,
+        and recommend what actually protects your home and your budget — even when that means
+        telling you a treatment isn&rsquo;t the right fit.
+      </p>
+      <ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+        {
+          values.map((value) => (
+            <li class="flex items-center gap-3 font-semibold text-charcoal">
+              <span class="h-2 w-2 shrink-0 rotate-45 bg-brand" aria-hidden="true" />
+              {value}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/about"
+        class="mt-9 inline-flex items-center gap-2 border-b-2 border-brand pb-1 font-semibold text-charcoal transition-colors hover:text-brand"
+      >
+        Get to know us
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

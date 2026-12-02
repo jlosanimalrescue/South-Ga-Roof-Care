@@ -1,0 +1,6 @@
+# South Georgia Roof Care — robots.txt
+User-agent: *
+Allow: /
+Disallow: /thank-you
+
+Sitemap: https://southgeorgiaroofcare.netlify.app/sitemap-index.xml

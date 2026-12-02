@@ -1,0 +1,41 @@
+---
+import { CircleCheck, Phone } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { business } from '../data/business';
+---
+
+<BaseLayout
+  title="Request Received | South Georgia Roof Care"
+  description="Thanks for requesting a free roof assessment from South Georgia Roof Care. We'll be in touch shortly to schedule your visit."
+  noindex
+>
+  <section class="on-dark bg-ink py-24 text-white shingle-texture sm:py-36">
+    <div class="container-site max-w-2xl text-center">
+      <span
+        class="mx-auto flex h-20 w-20 items-center justify-center bg-brand text-white"
+        aria-hidden="true"
+      >
+        <CircleCheck size={40} />
+      </span>
+      <h1 class="mt-8 text-display-lg font-extrabold text-white">Request received.</h1>
+      <p class="mt-6 text-lg leading-relaxed text-white/75">
+        Thanks for reaching out — your assessment request is in. We&rsquo;ll contact you using your
+        preferred method, usually within one business day, to schedule a time that works for you.
+      </p>
+      <p class="mt-4 text-white/60">
+        Need something sooner? Call {business.owner} directly at
+        <a href={business.phone.href} class="font-bold text-brand-light underline">
+          {business.phone.display}
+        </a>.
+      </p>
+      <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <Button href="/" variant="outline-light" size="lg">Back to home</Button>
+        <Button href={business.phone.href} size="lg">
+          <Phone size={18} aria-hidden="true" />
+          Call now
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Intro from '../components/sections/Intro.astro';
+import ServicesSplit from '../components/sections/ServicesSplit.astro';
+import RoofAging from '../components/sections/RoofAging.astro';
+import CompareSection from '../components/sections/CompareSection.astro';
+import BeforeAfterSection from '../components/sections/BeforeAfterSection.astro';
+import ProcessSection from '../components/sections/ProcessSection.astro';
+import ScienceTeaser from '../components/sections/ScienceTeaser.astro';
+import AboutTeaser from '../components/sections/AboutTeaser.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import ServiceAreaSection from '../components/sections/ServiceAreaSection.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import { services } from '../data/services';
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+
+const serviceSchemas = services.map((service) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: service.name,
+  description: service.summary,
+  url: `${site}${service.href}`,
+  provider: { '@id': `${site}/#business` },
+  areaServed: { '@type': 'State', name: 'Georgia' },
+}));
+---
+
+<BaseLayout
+  title="South Georgia Roof Care | Roof Rejuvenation in Southwest Georgia"
+  description="Don't replace your roof yet. South Georgia Roof Care helps Southwest Georgia homeowners extend the life of suitable asphalt shingle roofs with roof rejuvenation — and coordinates replacement when it's truly time. Free roof assessments."
+  structuredData={serviceSchemas}
+>
+  <Hero />
+  <Intro />
+  <ServicesSplit />
+  <RoofAging />
+  <CompareSection />
+  <BeforeAfterSection />
+  <ProcessSection />
+  <ScienceTeaser />
+  <AboutTeaser />
+  <FaqSection />
+  <ServiceAreaSection />
+  <CTABand />
+</BaseLayout>

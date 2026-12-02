@@ -1,0 +1,318 @@
+---
+import { Check, X, Droplets, Sun, ThermometerSun, ShieldCheck, Leaf, Clock } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import Button from '../components/ui/Button.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
+import { rejuvenationFaqs, homeFaqs } from '../data/faqs';
+import { services } from '../data/services';
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const service = services[0];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: 'Roof rejuvenation',
+  description: service.summary,
+  url: `${site}/roof-rejuvenation`,
+  provider: { '@id': `${site}/#business` },
+  areaServed: { '@type': 'State', name: 'Georgia' },
+};
+
+const pageFaqs = [homeFaqs[0], homeFaqs[1], homeFaqs[3], ...rejuvenationFaqs];
+
+const benefits = [
+  {
+    icon: Clock,
+    title: 'More time from a sound roof',
+    description:
+      'Designed to help suitable shingles retain flexibility so a roof with life left can keep doing its job.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Preserve, don\u2019t gamble',
+    description:
+      'An assessment-first approach means you invest in preservation only when your roof is a genuine candidate.',
+  },
+  {
+    icon: Leaf,
+    title: 'Less waste',
+    description:
+      'Your existing shingles stay on the roof instead of heading to the landfill with a full tear-off.',
+  },
+  {
+    icon: Droplets,
+    title: 'Minimal disruption',
+    description:
+      'Treatments are typically completed in about a day — no tear-off, dumpsters, or days of crew noise.',
+  },
+];
+
+const goodCandidates = [
+  'Asphalt shingle roof that is aging but structurally sound',
+  'Shingles that are intact, attached, and lying flat',
+  'No active leaks or underlying water damage',
+  'Granule loss and brittleness just beginning — not advanced',
+  'A homeowner who wants more time before a major investment',
+];
+
+const notAppropriate = [
+  'Roofs with widespread cracked, curled, or missing shingles',
+  'Active leaks or water-damaged decking (repairs come first)',
+  'Structural damage or sagging roof lines',
+  'Roofs at the true end of their service life',
+  'Non-asphalt roofing (metal, tile, slate)',
+];
+
+const treatmentSteps = [
+  {
+    title: 'Free roof assessment',
+    description:
+      'We evaluate your shingles, flashings, and problem areas to confirm your roof is a genuine candidate before anything else happens.',
+  },
+  {
+    title: 'Preparation and minor repairs',
+    description:
+      'Suitability issues found during the assessment — loose shingles, exposed nails, flashing concerns — are addressed before treatment.',
+  },
+  {
+    title: 'Treatment application',
+    description:
+      'The rejuvenating treatment is applied evenly across the roof surface, where it penetrates the asphalt in the shingles.',
+  },
+  {
+    title: 'Walkthrough and guidance',
+    description:
+      'We review the completed work with you and explain what to expect, including how to keep an eye on your roof going forward.',
+  },
+];
+---
+
+<BaseLayout
+  title="Roof Rejuvenation in Southwest Georgia | South Georgia Roof Care"
+  description="Learn how asphalt shingle rejuvenation works, which roofs qualify, and when it isn't the right fit. An honest alternative to premature roof replacement in Southwest Georgia. Free assessments."
+  structuredData={[serviceSchema]}
+>
+  <PageHero
+    eyebrow="Our primary service"
+    title="Roof Rejuvenation"
+    lede="An honest way to get more from a roof that still has life left — explained plainly, with no pressure."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Roof Rejuvenation', href: '/roof-rejuvenation' },
+    ]}
+  />
+
+  <!-- What it is -->
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-site grid items-start gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <SectionHeading
+          eyebrow="The basics"
+          title="What is roof rejuvenation?"
+        />
+        <div class="mt-6 max-w-2xl space-y-5 text-lg leading-relaxed text-stone">
+          <p>
+            Roof rejuvenation is a treatment applied to aging asphalt shingles that is designed to
+            help suitable shingles regain flexibility. New shingles are pliable and water-shedding
+            because of the oils in their asphalt. Over years of sun and weather, those oils oxidize
+            and evaporate, and the shingles stiffen.
+          </p>
+          <p>
+            Rejuvenation treatments are intended to replenish some of what time takes away — helping
+            a roof that is aging but still in sound condition continue protecting your home, and
+            postponing the cost and disruption of a full replacement.
+          </p>
+          <p class="border-l-2 border-brand pl-5 text-base">
+            <strong class="text-charcoal">What it is not:</strong> rejuvenation does not fix
+            structural damage, repair leaks, or bring a failed roofing system back to life. It is a
+            preservation option for the right roof at the right time — which is why every project
+            starts with an assessment.
+          </p>
+        </div>
+      </div>
+      <div class="lg:col-span-5" data-reveal style="--reveal-delay: 120ms">
+        <PhotoPlaceholder label="Rejuvenation treatment being applied" aspect="aspect-[4/5]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why shingles age -->
+  <section class="on-dark bg-ink py-20 text-white sm:py-28 shingle-texture">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Why shingles age"
+        title="Your shingles are drying out — slowly, every day."
+        lede="Three forces drive asphalt shingle aging in South Georgia, and all three are relentless."
+        tone="dark"
+      />
+      <div class="mt-12 grid gap-px bg-white/10 sm:grid-cols-3">
+        {
+          [
+            {
+              icon: Sun,
+              title: 'UV exposure',
+              description:
+                'Ultraviolet light breaks down asphalt compounds, driving the oxidation that makes shingles brittle.',
+            },
+            {
+              icon: ThermometerSun,
+              title: 'Heat cycling',
+              description:
+                'Georgia summers bake roofs daily. Repeated expansion and contraction fatigues stiffening shingles.',
+            },
+            {
+              icon: Droplets,
+              title: 'Moisture and storms',
+              description:
+                'Rain, humidity, and wind-driven debris wear away protective granules and exploit brittleness.',
+            },
+          ].map((item, i) => (
+            <div class="bg-ink p-8 sm:p-10" data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+              <item.icon size={28} class="text-brand-light" aria-hidden="true" />
+              <h3 class="mt-5 font-display text-2xl font-bold">{item.title}</h3>
+              <p class="mt-3 leading-relaxed text-white/70">{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-10 max-w-2xl text-white/75" data-reveal>
+        Rejuvenation treatments work on this exact problem: they are designed to restore flexibility
+        to asphalt that is drying out, before brittleness turns into cracking and failure.
+        <a href="/the-science" class="font-semibold text-brand-light underline hover:text-white">
+          See the independent research &rarr;
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="bg-white py-20 sm:py-28">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Potential benefits"
+        title="Why homeowners choose rejuvenation."
+      />
+      <div class="mt-12 grid gap-10 sm:grid-cols-2">
+        {
+          benefits.map((benefit, i) => (
+            <div class="flex gap-5" data-reveal style={`--reveal-delay: ${i * 80}ms`}>
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center bg-cream text-brand">
+                <benefit.icon size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="font-display text-2xl font-bold text-ink">{benefit.title}</h3>
+                <p class="mt-2 leading-relaxed text-stone">{benefit.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Suitability -->
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="Is your roof a candidate?"
+        title="Rejuvenation is right for some roofs — not all of them."
+        lede="Telling you the difference honestly is the heart of what we do."
+      />
+      <div class="mt-12 grid gap-8 lg:grid-cols-2">
+        <div class="border-t-4 border-brand bg-white p-8 sm:p-10" data-reveal>
+          <h3 class="flex items-center gap-3 font-display text-2xl font-bold text-ink">
+            <span class="flex h-9 w-9 items-center justify-center bg-brand/10 text-brand">
+              <Check size={20} aria-hidden="true" />
+            </span>
+            A good candidate usually has&hellip;
+          </h3>
+          <ul class="mt-6 space-y-3.5">
+            {
+              goodCandidates.map((item) => (
+                <li class="flex gap-3 leading-relaxed text-charcoal">
+                  <Check size={18} class="mt-1.5 shrink-0 text-brand" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="border-t-4 border-charcoal bg-white p-8 sm:p-10" data-reveal style="--reveal-delay: 120ms">
+          <h3 class="flex items-center gap-3 font-display text-2xl font-bold text-ink">
+            <span class="flex h-9 w-9 items-center justify-center bg-charcoal/10 text-charcoal">
+              <X size={20} aria-hidden="true" />
+            </span>
+            Rejuvenation may not be appropriate when&hellip;
+          </h3>
+          <ul class="mt-6 space-y-3.5">
+            {
+              notAppropriate.map((item) => (
+                <li class="flex gap-3 leading-relaxed text-charcoal">
+                  <X size={18} class="mt-1.5 shrink-0 text-stone" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 border-t border-line pt-5 text-[0.9375rem] text-stone">
+            If your roof falls here, we&rsquo;ll say so — and help you plan the right
+            <a href="/roof-replacement" class="font-semibold text-brand underline">replacement</a>
+            instead.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Treatment process -->
+  <section class="bg-white py-20 sm:py-28">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="The treatment process"
+        title="What to expect, start to finish."
+      />
+      <ol class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {
+          treatmentSteps.map((step, i) => (
+            <li
+              class="relative border border-line bg-cream p-7"
+              data-reveal
+              style={`--reveal-delay: ${i * 90}ms`}
+            >
+              <span class="font-display text-4xl font-bold text-brand" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-3 font-display text-xl font-bold text-ink">{step.title}</h3>
+              <p class="mt-2.5 text-[0.9375rem] leading-relaxed text-stone">{step.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-site max-w-4xl">
+      <SectionHeading
+        eyebrow="Common questions"
+        title="Rejuvenation questions, answered honestly."
+      />
+      <Accordion items={pageFaqs} class="mt-10 bg-transparent" />
+      <div class="mt-10" data-reveal>
+        <Button href="/faq" variant="outline">See all FAQs</Button>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    headline="Wondering if your roof qualifies?"
+    copy="A free assessment gives you a straight answer — rejuvenate, repair, or replace."
+  />
+</BaseLayout>

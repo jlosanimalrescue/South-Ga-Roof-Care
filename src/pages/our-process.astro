@@ -1,0 +1,94 @@
+---
+import { Phone, CalendarCheck, FileSearch, MessageSquareText } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import ProcessSection from '../components/sections/ProcessSection.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import { business } from '../data/business';
+
+const assessmentDetails = [
+  {
+    icon: Phone,
+    title: 'It starts with a call or a form',
+    description:
+      'Reach out by phone or request an assessment online. We\u2019ll ask a few basics about your roof and schedule a time that works for you.',
+  },
+  {
+    icon: FileSearch,
+    title: 'A careful look at your roof',
+    description:
+      'We examine the shingles, flashings, and known problem areas, and talk with you about the roof\u2019s age and any history of leaks or repairs.',
+  },
+  {
+    icon: MessageSquareText,
+    title: 'Findings in plain language',
+    description:
+      'No jargon, no scare tactics. We show you what we found and explain what it means for the remaining life of your roof.',
+  },
+  {
+    icon: CalendarCheck,
+    title: 'A recommendation you can act on',
+    description:
+      'Rejuvenate, repair, or replace — you\u2019ll know which option fits, what it involves, and what it costs before you decide anything.',
+  },
+];
+---
+
+<BaseLayout
+  title="Our Process | South Georgia Roof Care"
+  description="Assess, recommend, execute. See how South Georgia Roof Care's free roof assessment works and what to expect at every step — with no pressure and no surprises."
+>
+  <PageHero
+    eyebrow="How we work"
+    title="Our Process"
+    lede="A roof decision is a big decision. Ours is a process built to help you make it with clear eyes."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Our Process', href: '/our-process' },
+    ]}
+  />
+
+  <ProcessSection
+    eyebrow="The big picture"
+    title="Three steps toward a smarter roof decision."
+    lede="Every engagement follows the same honest sequence — whether it ends in rejuvenation, a repair, or a coordinated replacement."
+  />
+
+  <section class="bg-cream py-20 sm:py-28">
+    <div class="container-site">
+      <SectionHeading
+        eyebrow="The assessment, up close"
+        title="What happens during your free assessment."
+        lede="The assessment is the foundation of everything we recommend. Here's exactly what to expect."
+      />
+      <div class="mt-12 grid gap-8 sm:grid-cols-2">
+        {
+          assessmentDetails.map((item, i) => (
+            <div
+              class="flex gap-5 bg-white p-7 sm:p-8"
+              data-reveal
+              style={`--reveal-delay: ${i * 80}ms`}
+            >
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center bg-cream text-brand">
+                <item.icon size={22} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="font-display text-2xl font-bold text-ink">{item.title}</h3>
+                <p class="mt-2 leading-relaxed text-stone">{item.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-10 max-w-2xl text-lg text-stone" data-reveal>
+        The assessment is free and comes with no obligation. If your roof doesn&rsquo;t need
+        anything yet, we&rsquo;ll tell you that too — call
+        <a href={business.phone.href} class="font-bold text-brand underline">{business.phone.display}</a>
+        with any questions.
+      </p>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

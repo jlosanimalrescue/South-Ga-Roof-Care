@@ -1,0 +1,188 @@
+---
+/**
+ * Site header: sticky dark bar with logo, dropdown navigation,
+ * phone number, and primary CTA. Includes the mobile menu.
+ */
+import { Phone, ChevronDown, Menu, X } from 'lucide-astro';
+import Logo from '../ui/Logo.astro';
+import Button from '../ui/Button.astro';
+import { business, cta } from '../../data/business';
+import { headerNav, isGroup } from '../../data/navigation';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  return currentPath === href;
+}
+---
+
+<header class="on-dark sticky top-0 z-50 bg-ink/95 text-white backdrop-blur-sm">
+  <div class="container-wide flex items-center justify-between gap-6 py-3.5">
+    <a href="/" class="shrink-0" aria-label={`${business.name} — Home`}>
+      <Logo tone="light" />
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      {
+        headerNav.map((item) =>
+          isGroup(item) ? (
+            <div class="group relative" data-dropdown>
+              <button
+                type="button"
+                class="flex items-center gap-1.5 px-4 py-2 text-[0.9375rem] font-medium text-white/85 transition-colors hover:text-white"
+                aria-expanded="false"
+                aria-haspopup="true"
+                data-dropdown-toggle
+              >
+                {item.label}
+                <ChevronDown
+                  size={15}
+                  aria-hidden="true"
+                  class="transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
+                />
+              </button>
+              <div class="invisible absolute left-0 top-full pt-2 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <ul class="min-w-56 border-t-2 border-brand bg-charcoal py-2 shadow-xl shadow-black/30">
+                  {item.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class:list={[
+                          'block px-5 py-2.5 text-[0.9375rem] font-medium transition-colors hover:bg-ink hover:text-brand-light',
+                          isActive(link.href) ? 'text-brand-light' : 'text-white/85',
+                        ]}
+                        aria-current={isActive(link.href) ? 'page' : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[
+                'px-4 py-2 text-[0.9375rem] font-medium transition-colors hover:text-white',
+                isActive(item.href) ? 'text-brand-light' : 'text-white/85',
+              ]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ),
+        )
+      }
+    </nav>
+
+    <div class="hidden items-center gap-5 lg:flex">
+      <a
+        href={business.phone.href}
+        class="flex items-center gap-2 text-[0.9375rem] font-bold text-white transition-colors hover:text-brand-light"
+      >
+        <Phone size={16} aria-hidden="true" />
+        {business.phone.display}
+      </a>
+      <Button href={cta.primary.href} size="sm">{cta.primary.shortLabel}</Button>
+    </div>
+
+    <!-- Mobile menu toggle -->
+    <button
+      type="button"
+      class="flex h-11 w-11 items-center justify-center text-white lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      data-menu-toggle
+    >
+      <Menu size={26} aria-hidden="true" data-icon-open />
+      <X size={26} aria-hidden="true" data-icon-close class="hidden" />
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink lg:hidden" data-mobile-menu>
+    <nav class="container-site flex flex-col py-4" aria-label="Mobile navigation">
+      {
+        headerNav.map((item) =>
+          isGroup(item) ? (
+            <div class="border-b border-white/10 py-3">
+              <p class="eyebrow mb-2 text-xs text-brand-light">{item.label}</p>
+              <ul class="flex flex-col">
+                {item.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="block py-2.5 font-display text-xl font-semibold text-white transition-colors hover:text-brand-light"
+                      aria-current={isActive(link.href) ? 'page' : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class="border-b border-white/10 py-4 font-display text-xl font-semibold text-white transition-colors hover:text-brand-light"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ),
+        )
+      }
+      <div class="flex flex-col gap-3 py-5">
+        <Button href={cta.primary.href}>{cta.primary.shortLabel}</Button>
+        <Button href={business.phone.href} variant="outline-light">
+          <Phone size={17} aria-hidden="true" />
+          {business.phone.display}
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  function initHeader() {
+    const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+    if (toggle && menu && !toggle.dataset.bound) {
+      toggle.dataset.bound = 'true';
+      const iconOpen = toggle.querySelector('[data-icon-open]');
+      const iconClose = toggle.querySelector('[data-icon-close]');
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+        menu.classList.toggle('hidden', isOpen);
+        iconOpen?.classList.toggle('hidden', !isOpen);
+        iconClose?.classList.toggle('hidden', isOpen);
+      });
+    }
+
+    // Keep aria-expanded in sync for hover/focus dropdowns and support
+    // click-toggling on touch devices.
+    document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dropdown) => {
+      const btn = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-toggle]');
+      if (!btn || btn.dataset.bound) return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+      });
+      dropdown.addEventListener('mouseenter', () => btn.setAttribute('aria-expanded', 'true'));
+      dropdown.addEventListener('mouseleave', () => btn.setAttribute('aria-expanded', 'false'));
+      dropdown.addEventListener('focusout', (e) => {
+        if (!dropdown.contains((e as FocusEvent).relatedTarget as Node)) {
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+  initHeader();
+  document.addEventListener('astro:page-load', initHeader);
+</script>

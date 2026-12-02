@@ -1,0 +1,54 @@
+---
+/**
+ * Standard section heading: eyebrow label, display headline, optional lede.
+ */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+  level?: 'h1' | 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  lede,
+  tone = 'light',
+  align = 'left',
+  level = 'h2',
+  class: className = '',
+} = Astro.props;
+
+const Heading = level;
+const isDark = tone === 'dark';
+const alignClass = align === 'center' ? 'text-center mx-auto' : '';
+---
+
+<div class:list={['max-w-3xl', alignClass, className]} data-reveal>
+  {
+    eyebrow && (
+      <p class:list={['eyebrow mb-4', isDark ? 'text-brand-light' : 'text-brand']}>
+        {eyebrow}
+      </p>
+    )
+  }
+  <Heading
+    class:list={[
+      'text-display-md font-extrabold',
+      isDark ? 'text-white' : 'text-ink',
+    ]}
+  >
+    {title}
+  </Heading>
+  {
+    lede && (
+      <p class:list={['mt-5 text-lg leading-relaxed', isDark ? 'text-white/75' : 'text-stone']}>
+        {lede}
+      </p>
+    )
+  }
+  <slot />
+</div>

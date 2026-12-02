@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import CTABand from '../components/ui/CTABand.astro';
+import { homeFaqs, rejuvenationFaqs } from '../data/faqs';
+import { business } from '../data/business';
+
+const allFaqs = [...homeFaqs, ...rejuvenationFaqs];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Frequently Asked Questions | South Georgia Roof Care"
+  description="Honest answers to common questions about roof rejuvenation, roof assessments, qualification, cost, and service areas in Southwest Georgia."
+  structuredData={[faqSchema]}
+>
+  <PageHero
+    eyebrow="Straight answers"
+    title="Frequently Asked Questions"
+    lede="Everything homeowners ask us about rejuvenation, replacement, and what happens during an assessment."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'FAQs', href: '/faq' },
+    ]}
+  />
+
+  <section class="bg-cream py-16 sm:py-24">
+    <div class="container-site max-w-4xl">
+      <Accordion items={allFaqs} />
+      <p class="mt-10 text-lg text-stone" data-reveal>
+        Didn&rsquo;t find your question? Call us at
+        <a href={business.phone.href} class="font-bold text-brand underline">{business.phone.display}</a>
+        or <a href="/contact" class="font-bold text-brand underline">send us a message</a> — we&rsquo;re
+        happy to talk roofs.
+      </p>
+    </div>
+  </section>
+
+  <CTABand />
+</BaseLayout>

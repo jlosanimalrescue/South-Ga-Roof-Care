@@ -1,0 +1,81 @@
+---
+/**
+ * Homepage Section 4 — educational timeline of asphalt shingle aging.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import PhotoPlaceholder from '../ui/PhotoPlaceholder.astro';
+
+const stages = [
+  {
+    title: 'Environmental exposure',
+    description:
+      'From day one, your shingles face South Georgia sun, heat, humidity, and storms. UV exposure is the single biggest driver of asphalt aging.',
+  },
+  {
+    title: 'Asphalt oxidation',
+    description:
+      'The oils that keep asphalt waterproof and pliable gradually oxidize and evaporate — the same way pavement dries out and turns gray over time.',
+  },
+  {
+    title: 'Loss of flexibility',
+    description:
+      'As those oils deplete, shingles stiffen. They stop expanding and contracting smoothly with temperature swings, and brittleness sets in.',
+  },
+  {
+    title: 'Granule deterioration',
+    description:
+      'The protective granules that shield the asphalt from UV begin to loosen and wash into your gutters, accelerating the aging cycle.',
+  },
+  {
+    title: 'Increasing vulnerability',
+    description:
+      'Brittle, bare shingles crack, curl, and lose their grip in wind — leaving the roof more exposed with every season that passes.',
+  },
+];
+---
+
+<section class="bg-white py-20 sm:py-28">
+  <div class="container-site grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="lg:sticky lg:top-28">
+        <SectionHeading
+          eyebrow="Understanding roof aging"
+          title="What happens to your roof over time?"
+          lede="Asphalt shingles don't fail overnight. They age through a predictable progression — and knowing where your roof sits in that progression is the key to making a smart decision."
+        />
+        <div class="mt-10 hidden lg:block" data-reveal>
+          <PhotoPlaceholder
+            label="Macro photography — aged asphalt shingles"
+            aspect="aspect-[4/3]"
+          />
+        </div>
+        <p class="mt-8 border-l-2 border-brand pl-5 text-[0.9375rem] leading-relaxed text-stone" data-reveal>
+          <strong class="text-charcoal">An honest note:</strong> rejuvenation is intended for roofs
+          that are aging but still in suitable condition. It cannot reverse every type of damage —
+          which is exactly why we assess before we recommend anything.
+        </p>
+      </div>
+    </div>
+
+    <ol class="lg:col-span-7">
+      {
+        stages.map((stage, i) => (
+          <li
+            class="group relative border-b border-line py-8 pl-16 first:border-t sm:pl-20"
+            data-reveal
+            style={`--reveal-delay: ${i * 60}ms`}
+          >
+            <span
+              class="absolute top-8 left-0 font-display text-3xl font-bold text-mist transition-colors group-hover:text-brand sm:text-4xl"
+              aria-hidden="true"
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="font-display text-2xl font-bold text-ink">{stage.title}</h3>
+            <p class="mt-2.5 max-w-xl leading-relaxed text-stone">{stage.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

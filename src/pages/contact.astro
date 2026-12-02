@@ -1,0 +1,74 @@
+---
+import { Phone, Clock, MapPin } from 'lucide-astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import AssessmentForm from '../components/forms/AssessmentForm.astro';
+import { business } from '../data/business';
+import { serviceRegionLabel } from '../data/service-areas';
+---
+
+<BaseLayout
+  title="Request a Free Roof Assessment | South Georgia Roof Care"
+  description="Request a free, no-obligation roof assessment in Southwest Georgia. Call (229) 376-9220 or send us your details and we'll schedule a time that works for you."
+>
+  <PageHero
+    eyebrow="Free &amp; no obligation"
+    title="Request a Free Roof Assessment"
+    lede="Tell us a little about your roof and we'll follow up to schedule a visit. Prefer to talk? Call Tommy directly."
+    breadcrumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Contact', href: '/contact' },
+    ]}
+  />
+
+  <section class="bg-cream py-16 sm:py-24">
+    <div class="container-site grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <div class="bg-white p-6 sm:p-10">
+          <AssessmentForm />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5" data-reveal style="--reveal-delay: 120ms">
+        <div class="lg:sticky lg:top-28 space-y-8">
+          <div class="on-dark bg-ink p-8 text-white shingle-texture sm:p-10">
+            <h2 class="font-display text-3xl font-bold">Rather just call?</h2>
+            <p class="mt-3 text-white/75">
+              Talk directly with {business.owner} about your roof — no phone trees, no call centers.
+            </p>
+            <a
+              href={business.phone.href}
+              class="mt-6 inline-flex items-center gap-3 font-display text-3xl font-bold text-brand-light transition-colors hover:text-white"
+            >
+              <Phone size={24} aria-hidden="true" />
+              {business.phone.display}
+            </a>
+          </div>
+
+          <ul class="space-y-5 border border-line bg-white p-8">
+            <li class="flex gap-4">
+              <MapPin size={20} class="mt-1 shrink-0 text-brand" aria-hidden="true" />
+              <div>
+                <h3 class="font-bold text-charcoal">Service area</h3>
+                <p class="text-stone">
+                  {serviceRegionLabel} — including Albany, Leesburg, Camilla, Moultrie, Sylvester,
+                  Tifton, and surrounding communities.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4">
+              <Clock size={20} class="mt-1 shrink-0 text-brand" aria-hidden="true" />
+              <div>
+                <h3 class="font-bold text-charcoal">What happens next</h3>
+                <p class="text-stone">
+                  We&rsquo;ll reach out using your preferred contact method to schedule your free
+                  assessment — usually within one business day.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

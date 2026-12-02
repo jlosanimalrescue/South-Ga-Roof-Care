@@ -1,0 +1,170 @@
+/* ==========================================================================
+   South Georgia Roof Care — Global design system
+   Brand: Repair. Rejuvenate. Protect.
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+/* --------------------------------------------------------------------------
+   Brand tokens (exposed as CSS variables and Tailwind utilities)
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Brand colors */
+  --color-charcoal: #282828;
+  --color-ink: #141414;
+  --color-brand: #397526;
+  --color-brand-light: #5c913b;
+  --color-cream: #f5f4ef;
+  --color-cream-dark: #eceae1;
+
+  /* Supporting neutrals derived from the brand palette */
+  --color-stone: #6b6b66;
+  --color-mist: #a9a8a1;
+  --color-line: #dedcd3;
+  --color-line-dark: #3a3a3a;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  /* Type scale helpers for big display headlines */
+  --text-display-xl: clamp(3.25rem, 9vw, 7rem);
+  --text-display-lg: clamp(2.5rem, 6vw, 4.5rem);
+  --text-display-md: clamp(2rem, 4.5vw, 3.25rem);
+  --text-display-sm: clamp(1.5rem, 3vw, 2.25rem);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-cream font-sans text-charcoal antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  /* Accessible focus states */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-light);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  [data-theme='dark'] :focus-visible {
+    outline-color: #8fc96c;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Components & utilities
+   -------------------------------------------------------------------------- */
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  /* Eyebrow label above headlines */
+  .eyebrow {
+    @apply font-sans text-[0.8125rem] font-semibold tracking-[0.22em] uppercase;
+  }
+
+  /* Angular cut edges inspired by the logo's rooflines */
+  .clip-notch-tr {
+    clip-path: polygon(0 0, calc(100% - 2.5rem) 0, 100% 2.5rem, 100% 100%, 0 100%);
+  }
+
+  .clip-notch-bl {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 2.5rem 100%, 0 calc(100% - 2.5rem));
+  }
+
+  /* Subtle asphalt shingle texture for dark sections (keep restrained) */
+  .shingle-texture {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='56' viewBox='0 0 168 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.045'%3E%3Cpath d='M0 28h168M0 56h168'/%3E%3Cpath d='M28 0v28M84 0v28M140 0v28M0 28v28M56 28v28M112 28v28M168 28v28'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 168px 56px;
+  }
+
+  .shingle-texture-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='56' viewBox='0 0 168 56'%3E%3Cg fill='none' stroke='%23282828' stroke-opacity='0.05'%3E%3Cpath d='M0 28h168M0 56h168'/%3E%3Cpath d='M28 0v28M84 0v28M140 0v28M0 28v28M56 28v28M112 28v28M168 28v28'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 168px 56px;
+  }
+
+  /* Thin brand rule used under headlines */
+  .brand-rule {
+    @apply inline-block h-1 w-14 bg-brand;
+  }
+}
+
+@layer utilities {
+  .text-display-xl {
+    font-size: var(--text-display-xl);
+  }
+  .text-display-lg {
+    font-size: var(--text-display-lg);
+  }
+  .text-display-md {
+    font-size: var(--text-display-md);
+  }
+  .text-display-sm {
+    font-size: var(--text-display-sm);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal animations (opt-in via data-reveal)
+   Honors prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      transform 0.7s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
